@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuraBot — Medical Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">&#9877;</div>
+      <div>
+        <div class="logo-name">CuraBot</div>
+        <div class="logo-sub">Medical Assistant</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" id="nav-chat" onclick="switchTab('chat')">
+        <span class="nav-icon">&#128172;</span> Disease Lookup
+      </button>
+      <button class="nav-btn" id="nav-symptom" onclick="switchTab('symptom')">
+        <span class="nav-icon">&#128203;</span> Symptom Checker
+      </button>
+    </nav>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick search</div>
+      <div id="quick-list" class="quick-list">
+        <span class="quick-item" onclick="fillQuery('Diabetes')">Diabetes</span>
+        <span class="quick-item" onclick="fillQuery('Dengue')">Dengue</span>
+        <span class="quick-item" onclick="fillQuery('Typhoid')">Typhoid</span>
+        <span class="quick-item" onclick="fillQuery('Hypertension')">Hypertension</span>
+        <span class="quick-item" onclick="fillQuery('Malaria')">Malaria</span>
+        <span class="quick-item" onclick="fillQuery('Asthma')">Asthma</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section" style="margin-top:auto">
+      <div id="status-dot" class="status-dot loading">Checking model...</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ── CHAT TAB ── -->
+    <section id="tab-chat" class="tab-content active">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Disease Lookup</h1>
+          <p class="page-sub">Ask about any disease by name or in natural language</p>
+        </div>
+      </div>
+
+      <div class="chat-wrap">
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg bot">
+            <div class="avatar bot-avatar">C</div>
+            <div class="bubble">
+              Hi! I'm <strong>CuraBot</strong>. Ask me about any disease — I'll give you a full report covering symptoms, diagnosis, treatment, and precautions.
+              <br><br>Try: <em>"What is dengue?"</em> or <em>"Tell me about diabetes"</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <div class="chips" id="chips">
+            <button class="chip" onclick="fillQuery('diabetes')">Diabetes</button>
+            <button class="chip" onclick="fillQuery('hypertension')">Hypertension</button>
+            <button class="chip" onclick="fillQuery('dengue')">Dengue</button>
+            <button class="chip" onclick="fillQuery('asthma')">Asthma</button>
+          </div>
+          <div class="input-row">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Type a disease name or question…"
+              autocomplete="off"
+              onkeydown="if(event.key==='Enter') sendQuery()"
+            />
+            <button class="send-btn" onclick="sendQuery()">&#10148;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SYMPTOM TAB ── -->
+    <section id="tab-symptom" class="tab-content">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Symptom Checker</h1>
+          <p class="page-sub">Select your symptoms to find possible conditions</p>
+        </div>
+      </div>
+
+      <div class="symptom-wrap">
+        <div class="symptom-left">
+          <div class="card">
+            <h3 class="card-title">Select symptoms</h3>
+            <div class="tag-grid" id="tag-grid">
+              <!-- filled by JS -->
+            </div>
+            <div class="symp-controls">
+              <button class="primary-btn" onclick="runSymptomCheck()">&#128269; Check symptoms</button>
+              <button class="ghost-btn" onclick="clearSymptoms()">Clear all</button>
+              <span class="sel-count" id="sel-count">0 selected</span>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3 class="card-title">Or type a symptom</h3>
+            <div class="input-row" style="margin-top:8px">
+              <input type="text" id="custom-symptom" placeholder="e.g. joint pain" onkeydown="if(event.key==='Enter') addCustomSymptom()" />
+              <button class="send-btn" onclick="addCustomSymptom()">+</button>
+            </div>
+            <div id="custom-tags" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"></div>
+          </div>
+        </div>
+
+        <div class="symptom-right" id="symptom-results">
+          <div class="empty-state">
+            <div class="empty-icon">&#128203;</div>
+            <p>Select symptoms and click <strong>Check symptoms</strong> to see possible conditions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
